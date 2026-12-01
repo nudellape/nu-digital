@@ -1,5 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
-import AppCard from "../components/AppCard";
+import cadernoImg from "../public/projetos/caderno.jpg";
+import agroImg from "../public/projetos/agro.jpg";
+import campusImg from "../public/projetos/campus.jpg";
 
 // ======= EDITE AQUI SEUS CONTATOS =======
 const contatos = {
@@ -9,276 +12,341 @@ const contatos = {
 };
 // ========================================
 
-const apps: {
-  name: string;
-  description: string;
-  icon: string;
-  color: string;
-  href?: string;
-  url?: string;
-  status?: string;
-}[] = [
+const VINHO = "#82132D";
+
+const projetos = [
   {
-    name: "Caderno",
-    description: "Prazos, matérias e calculadora de nota da faculdade, a partir dos planos de aula.",
-    icon: "◐",
-    color: "#D6EEF2",
-    url: "https://nudellape.github.io/caderno-unicamp-organizacao/",
-    status: "No ar",
-  },
-  {  
-    name: "Nu Campus",
-    description: "Organize disciplinas, provas e notas.",
-    icon: "◈",
-    color: "#F0D7D8",
-    href: "/campus",
+    nome: "Caderno da faculdade",
+    resumo:
+      "Painel que reúne os planos de aula das 9 matérias do semestre e mostra o que vence na semana. Tem calendário, calculadora de nota e exportação para o Google Agenda.",
+    tags: ["JavaScript", "PWA", "GitHub Pages"],
+    imagem: cadernoImg,
+    abrir: "https://nudellape.github.io/caderno-unicamp-organizacao/",
+    codigo: "https://github.com/nudellape/caderno-unicamp-organizacao",
+    externo: true,
+    cor: "#2a9fb4",
   },
   {
-    name: "Nu Career",
-    description: "Acompanhe vagas e candidaturas.",
-    icon: "✳",
-    color: "#DEE3C5",
+    nome: "Nu Agro",
+    resumo:
+      "Agenda de canteiros de milho e soja com o clima real de Campinas: estádios da cultura, prazos de adubação e capina, e uma calculadora de estande.",
+    tags: ["Next.js", "TypeScript", "Agronomia"],
+    imagem: agroImg,
+    abrir: "/agro",
+    externo: false,
+    cor: "#3b82f6",
   },
   {
-    name: "Nu Casa",
-    description: "Organize tarefas rotativas e a rotina da casa.",
-    icon: "⌂",
-    color: "#F8E4AD",
-  },
-    {
-    name: "Nu Agro",
-    description: "Explore ferramentas para o universo agrícola.",
-    icon: "✿",
-    color: "#DFE6D3",
-    href: "/agro",
+    nome: "Nu Campus",
+    resumo:
+      "Importa os pesos e as notas de uma planilha e calcula quanto falta para passar em cada disciplina, com as próximas provas e entregas.",
+    tags: ["Next.js", "TypeScript", "Planilhas"],
+    imagem: campusImg,
+    abrir: "/campus",
+    externo: false,
+    cor: VINHO,
   },
 ];
 
-const ferramentas = ["Python", "Excel VBA", "AutoCAD", "Next.js", "JavaScript", "Inglês C1"];
+const ferramentas = ["Python", "Excel VBA", "JavaScript", "Next.js", "TypeScript", "AutoCAD", "Inglês C1"];
 
-const destaques: {
-  tag: string;
-  titulo: string;
-  texto: string;
-  cor: string;
-  link?: string;
-}[] = [
-  {
-    tag: "HTML · CSS · JavaScript",
-    titulo: "Caderno da faculdade",
-    texto:
-      "Painel que reúne os planos de aula das 9 matérias do semestre e mostra o que vence na semana, com calendário, calculadora de nota e exportação para o Google Agenda.",
-    cor: "#D6EEF2",
-    link: "https://nudellape.github.io/caderno-unicamp-organizacao/",
-  },
+const experiencias = [
   {
     tag: "Excel VBA · Neo Biotecnologia",
     titulo: "Automação financeira",
     texto:
       "Automatizei a emissão de boletos, reduzindo atrasos em cerca de 40%, e diminuí a conciliação bancária diária de 3 horas para cerca de 1 hora.",
-    cor: "#F0D7D8",
   },
   {
     tag: "Python",
     titulo: "SmartFarming",
     texto: "Modelo preditivo desenvolvido em Python.",
-    cor: "#DFE6D3",
   },
   {
     tag: "Equipe estudantil",
-    titulo: "EcoCar UNICAMP",
+    titulo: "EcoCar Unicamp",
     texto: "Integro a equipe EcoCar da Unicamp desde 2026.",
-    cor: "#F8E4AD",
   },
 ];
 
+const numeros = [
+  { valor: "−40%", rotulo: "de atrasos na emissão de boletos" },
+  { valor: "3h → 1h", rotulo: "na conciliação bancária diária" },
+  { valor: "3", rotulo: "aplicativos publicados" },
+];
+
+const cartao = "rounded-[28px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.05)]";
+
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#F7F3EC] text-[#202020]">
-      <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-7">
-        <div className="flex items-center gap-3">
-          <span className="text-3xl text-[#82132D]">✳</span>
-          <span className="text-xl font-black tracking-tight">
-            NU DIGITAL
-          </span>
-        </div>
-
-        <nav className="hidden gap-8 text-sm font-medium md:flex">
-          <a href="#" className="text-[#82132D]">Início</a>
-          <a href="#apps">Aplicativos</a>
-          <a href="#sobre">Sobre</a>
-        </nav>
-
-        <span className="rounded-full border border-[#82132D]/30 px-4 py-2 text-xs">
-          Em desenvolvimento
-        </span>
-      </header>
-
-      <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 pb-20 pt-20 md:grid-cols-2">
-        <div>
-          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.3em] text-[#82132D]">
-            Bem-vindo ao Nu Digital
-          </p>
-
-          <h1 className="text-5xl font-black leading-[1.05] tracking-tight md:text-7xl">
-            Um espaço.
-            <br />
-            <span className="font-serif italic text-[#82132D]">
-              Infinitas
+    <main className="min-h-screen bg-[#f5f5f7] text-[#1d1d1f] [color-scheme:light]">
+      {/* Navegação de vidro */}
+      <header className="sticky top-0 z-30 border-b border-black/5 bg-[#f5f5f7]/75 backdrop-blur-xl backdrop-saturate-150">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
+          <a href="#" className="flex items-center gap-2.5 font-semibold tracking-tight">
+            <span
+              className="grid h-8 w-8 place-items-center rounded-full text-sm font-bold text-white"
+              style={{ background: `linear-gradient(140deg, #c2416b, ${VINHO})` }}
+              aria-hidden="true"
+            >
+              N
             </span>
-            <br />
-            possibilidades.
-          </h1>
-
-          <p className="mt-7 max-w-lg text-lg leading-relaxed text-zinc-600">
-            Um ecossistema de aplicativos para simplificar
-            sua rotina, organizar projetos e transformar
-            ideias em possibilidades.
-          </p>
-
+            Nu Digital
+          </a>
+          <nav className="hidden items-center gap-1 rounded-full bg-black/[0.05] p-1 text-sm font-medium sm:flex">
+            <a href="#projetos" className="rounded-full px-4 py-1.5 transition hover:bg-white">Projetos</a>
+            <a href="#experiencia" className="rounded-full px-4 py-1.5 transition hover:bg-white">Experiência</a>
+            <a href="#contato" className="rounded-full px-4 py-1.5 transition hover:bg-white">Contato</a>
+          </nav>
           <a
-            href="#apps"
-            className="mt-9 inline-flex rounded-full bg-[#82132D] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#601024]"
+            href="#contato"
+            className="rounded-full px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90"
+            style={{ backgroundColor: VINHO }}
           >
-            Explorar aplicativos →
+            Fale comigo
           </a>
         </div>
+      </header>
 
-        <div className="relative flex min-h-80 items-center justify-center overflow-hidden rounded-[3rem] bg-[#EDE5D9]">
-          <div className="absolute h-64 w-64 rotate-12 rounded-[3rem] bg-[#82132D]" />
-          <div className="absolute h-44 w-44 -translate-x-16 translate-y-10 rounded-full bg-[#E8B83F]" />
-          <div className="absolute h-28 w-28 translate-x-24 -translate-y-16 rounded-full bg-[#777D46]" />
-
-          <span className="relative z-10 text-[9rem] font-serif text-[#F7F3EC]">
-            ✳
+      {/* Painel bento de abertura */}
+      <section className="mx-auto grid max-w-6xl gap-4 px-5 pt-10 md:grid-cols-12">
+        <div className={`${cartao} p-8 md:col-span-7 md:p-10`}>
+          <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:hidden" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            </span>
+            Buscando estágio em engenharia
           </span>
-        </div>
-      </section>
-
-      <section id="apps" className="mx-auto max-w-7xl px-6 pb-24">
-        <div className="mb-9 flex items-center gap-5">
-          <h2 className="text-3xl font-bold tracking-tight">
-            Meus aplicativos
-          </h2>
-          <div className="h-px flex-1 bg-black/15" />
-        </div>
-
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {apps.map(({ href, url, ...app }) =>
-            url ? (
-              <a
-                key={app.name}
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block h-full transition hover:-translate-y-1"
-              >
-                <AppCard {...app} />
-              </a>
-            ) : href ? (
-              <Link key={app.name} href={href} className="block h-full transition hover:-translate-y-1">
-                <AppCard {...app} />
-              </Link>
-            ) : (
-              <AppCard key={app.name} {...app} />
-            )
-          )}
-
-        </div>
-      </section>
-
-      <section id="sobre" className="mx-auto max-w-7xl px-6 pb-24">
-        <div className="mb-9 flex items-center gap-5">
-          <h2 className="text-3xl font-bold tracking-tight">Sobre mim</h2>
-          <div className="h-px flex-1 bg-black/15" />
+          <h1 className="mt-6 text-5xl font-semibold leading-[1.02] tracking-[-0.04em] md:text-6xl">
+            Engenharia Agrícola
+            <br />
+            <span
+              className="bg-clip-text text-transparent"
+              style={{ backgroundImage: `linear-gradient(90deg, ${VINHO}, #d9534f 55%, #f0a35e)` }}
+            >
+              com código.
+            </span>
+          </h1>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-zinc-600">
+            Uso programação para resolver problemas concretos, do escritório ao campo: automação
+            financeira, dados de lavoura e ferramentas para o dia a dia da faculdade.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href="#projetos"
+              className="rounded-full bg-[#1d1d1f] px-6 py-3 text-sm font-semibold text-white transition hover:bg-black"
+            >
+              Ver projetos
+            </a>
+            <a
+              href={contatos.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full bg-black/[0.05] px-6 py-3 text-sm font-semibold transition hover:bg-black/[0.09]"
+            >
+              LinkedIn
+            </a>
+          </div>
         </div>
 
-        <div className="grid gap-12 md:grid-cols-2">
+        <div className={`${cartao} flex flex-col justify-between gap-6 p-8 md:col-span-5`}>
+          <div className="flex items-center gap-4">
+            <div
+              className="grid h-16 w-16 place-items-center rounded-full text-xl font-semibold text-white shadow-lg"
+              style={{ background: `linear-gradient(140deg, #c2416b, ${VINHO})` }}
+              aria-hidden="true"
+            >
+              ND
+            </div>
+            <div>
+              <p className="text-xl font-semibold tracking-tight">Nu Dellape</p>
+              <p className="text-sm text-zinc-500">Engenharia Agrícola · Unicamp (FEAGRI)</p>
+            </div>
+          </div>
+          <dl className="grid grid-cols-2 gap-3 text-sm">
+            <div className="rounded-2xl bg-[#f5f5f7] p-4">
+              <dt className="text-zinc-500">Formatura</dt>
+              <dd className="mt-1 font-semibold">2028</dd>
+            </div>
+            <div className="rounded-2xl bg-[#f5f5f7] p-4">
+              <dt className="text-zinc-500">Região</dt>
+              <dd className="mt-1 font-semibold">Campinas · Paulínia</dd>
+            </div>
+            <div className="col-span-2 rounded-2xl bg-[#f5f5f7] p-4">
+              <dt className="text-zinc-500">Formação técnica</dt>
+              <dd className="mt-1 font-semibold">Informática pela ETEC</dd>
+            </div>
+          </dl>
           <div>
-            <p className="text-lg leading-relaxed text-zinc-700">
-              Sou <strong className="text-[#202020]">Nu Dellape</strong>,
-              estudante de Engenharia Agrícola na Unicamp (FEAGRI), com
-              formação técnica em Informática pela ETEC. Gosto de usar
-              programação para resolver problemas concretos, do escritório
-              ao campo.
-            </p>
-
-            <p className="mt-5 text-lg leading-relaxed text-zinc-700">
-              Busco estágio em engenharia na região de Campinas e Paulínia.
-            </p>
-
-            <p className="mb-3 mt-8 text-xs font-semibold uppercase tracking-[0.3em] text-[#82132D]">
-              Ferramentas
-            </p>
-            <div className="flex flex-wrap gap-2">
+            <p className="mb-2 text-xs font-semibold text-zinc-500">Ferramentas</p>
+            <div className="flex flex-wrap gap-1.5">
               {ferramentas.map((f) => (
-                <span
-                  key={f}
-                  className="rounded-full border border-[#82132D]/30 bg-white/60 px-4 py-2 text-sm"
-                >
+                <span key={f} className="rounded-full bg-black/[0.05] px-3 py-1 text-xs font-medium">
                   {f}
                 </span>
               ))}
             </div>
-
-            <div className="mt-9 flex flex-wrap gap-3">
-              <a
-                href={contatos.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full bg-[#82132D] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#601024]"
-              >
-                LinkedIn
-              </a>
-              <a
-                href={contatos.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-[#82132D] px-6 py-3 text-sm font-semibold text-[#82132D] transition hover:bg-[#82132D] hover:text-white"
-              >
-                GitHub
-              </a>
-              <a
-                href={`mailto:${contatos.email}`}
-                className="rounded-full border border-[#82132D] px-6 py-3 text-sm font-semibold text-[#82132D] transition hover:bg-[#82132D] hover:text-white"
-              >
-                E-mail
-              </a>
-            </div>
           </div>
+        </div>
 
-          <div className="flex flex-col gap-4">
-            {destaques.map((d) => (
-              <div
-                key={d.titulo}
-                className="rounded-3xl p-6"
-                style={{ backgroundColor: d.cor }}
+        {numeros.map((n) => (
+          <div key={n.valor} className={`${cartao} p-6 md:col-span-4`}>
+            <p className="text-4xl font-semibold tracking-[-0.04em]" style={{ color: VINHO }}>
+              {n.valor}
+            </p>
+            <p className="mt-1 text-sm text-zinc-500">{n.rotulo}</p>
+          </div>
+        ))}
+      </section>
+
+      {/* Projetos */}
+      <section id="projetos" className="mx-auto max-w-6xl scroll-mt-20 px-5 pt-20">
+        <p className="text-sm font-semibold" style={{ color: VINHO }}>Projetos</p>
+        <h2 className="mt-1 text-4xl font-semibold tracking-[-0.03em]">Aplicativos no ar</h2>
+        <p className="mt-3 max-w-xl text-zinc-600">
+          Ferramentas que eu uso no meu dia a dia. Todas estão publicadas e podem ser abertas agora.
+        </p>
+
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {projetos.map((p, i) => {
+            const destaque = i === 0;
+            const abrirBotao = p.externo ? (
+              <a
+                href={p.abrir}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full bg-[#1d1d1f] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-black"
               >
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#82132D]">
-                  {d.tag}
-                </p>
-                <h3 className="mt-2 text-xl font-bold">{d.titulo}</h3>
-                <p className="mt-2 leading-relaxed text-zinc-700">
-                  {d.texto}
-                </p>
-                {d.link && (
-                  <a
-                    href={d.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 inline-flex text-sm font-semibold text-[#82132D] underline-offset-4 hover:underline"
-                  >
-                    Ver projeto →
-                  </a>
-                )}
-              </div>
-            ))}
+                Abrir app ↗
+              </a>
+            ) : (
+              <Link
+                href={p.abrir}
+                className="rounded-full bg-[#1d1d1f] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-black"
+              >
+                Abrir app →
+              </Link>
+            );
+            return (
+              <article
+                key={p.nome}
+                className={`${cartao} group flex flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:shadow-[0_2px_4px_rgba(0,0,0,0.05),0_20px_40px_rgba(0,0,0,0.08)] ${destaque ? "md:col-span-2 md:flex-row" : ""}`}
+              >
+                <div className={`p-4 pb-0 ${destaque ? "md:w-3/5 md:p-5 md:pr-0" : ""}`}>
+                  <div className="overflow-hidden rounded-[20px] border border-black/5 bg-[#f5f5f7]">
+                    <div className="flex items-center gap-1.5 border-b border-black/5 bg-white/70 px-3 py-2">
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+                    </div>
+                    <Image
+                      src={p.imagem}
+                      alt={`Tela do ${p.nome}`}
+                      placeholder="blur"
+                      sizes="(max-width: 768px) 100vw, 60vw"
+                      className="aspect-[16/9] w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]"
+                    />
+                  </div>
+                </div>
+                <div className={`flex flex-1 flex-col p-6 ${destaque ? "md:justify-center md:p-10" : ""}`}>
+                  <div className="flex items-center gap-2">
+                    <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: p.cor }} />
+                    <span className="text-xs font-semibold text-emerald-700">No ar</span>
+                  </div>
+                  <h3 className={`mt-2 font-semibold tracking-[-0.03em] ${destaque ? "text-3xl" : "text-2xl"}`}>
+                    {p.nome}
+                  </h3>
+                  <p className="mt-2 leading-relaxed text-zinc-600">{p.resumo}</p>
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {p.tags.map((t) => (
+                      <span key={t} className="rounded-full bg-black/[0.05] px-3 py-1 text-xs font-medium">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {abrirBotao}
+                    {p.codigo && (
+                      <a
+                        href={p.codigo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-full bg-black/[0.05] px-5 py-2.5 text-sm font-semibold transition hover:bg-black/[0.09]"
+                      >
+                        Ver código
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Experiência */}
+      <section id="experiencia" className="mx-auto max-w-6xl scroll-mt-20 px-5 pt-20">
+        <p className="text-sm font-semibold" style={{ color: VINHO }}>Experiência</p>
+        <h2 className="mt-1 text-4xl font-semibold tracking-[-0.03em]">O que já fiz</h2>
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {experiencias.map((e) => (
+            <div key={e.titulo} className={`${cartao} p-7`}>
+              <span className="inline-block rounded-full bg-black/[0.05] px-3 py-1 text-xs font-semibold text-zinc-600">
+                {e.tag}
+              </span>
+              <h3 className="mt-4 text-xl font-semibold tracking-tight">{e.titulo}</h3>
+              <p className="mt-2 leading-relaxed text-zinc-600">{e.texto}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Contato */}
+      <section id="contato" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-20">
+        <div
+          className="relative overflow-hidden rounded-[36px] p-10 text-white md:p-14"
+          style={{ background: `linear-gradient(135deg, #a3213f, ${VINHO} 55%, #5c0d20)` }}
+        >
+          <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/10 blur-2xl" />
+          <div className="pointer-events-none absolute -bottom-24 left-1/3 h-72 w-72 rounded-full bg-[#f0a35e]/20 blur-3xl" />
+          <p className="relative text-sm font-semibold text-white/70">Contato</p>
+          <h2 className="relative mt-1 max-w-xl text-4xl font-semibold tracking-[-0.03em] md:text-5xl">
+            Procurando alguém para estágio em engenharia?
+          </h2>
+          <p className="relative mt-4 max-w-lg text-white/80">
+            Estou em Campinas, com disponibilidade para a região de Campinas e Paulínia.
+          </p>
+          <div className="relative mt-8 flex flex-wrap gap-3">
+            <a
+              href={`mailto:${contatos.email}`}
+              className="rounded-full bg-white px-6 py-3 text-sm font-semibold transition hover:bg-white/90"
+              style={{ color: VINHO }}
+            >
+              {contatos.email}
+            </a>
+            <a
+              href={contatos.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full bg-white/15 px-6 py-3 text-sm font-semibold backdrop-blur transition hover:bg-white/25"
+            >
+              LinkedIn
+            </a>
+            <a
+              href={contatos.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full bg-white/15 px-6 py-3 text-sm font-semibold backdrop-blur transition hover:bg-white/25"
+            >
+              GitHub
+            </a>
           </div>
         </div>
       </section>
 
-      <footer className="border-t border-black/10 px-6 py-8 text-center text-sm text-zinc-500">
-        Nu Dellape · Nu Digital — Tecnologia com personalidade.
+      <footer className="pb-10 text-center text-sm text-zinc-500">
+        Nu Dellape · Nu Digital
       </footer>
     </main>
   );
