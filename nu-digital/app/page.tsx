@@ -171,12 +171,12 @@ export default function Home() {
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block transition hover:-translate-y-1"
+                className="block h-full transition hover:-translate-y-1"
               >
                 <AppCard {...app} />
               </a>
             ) : href ? (
-              <Link key={app.name} href={href} className="block transition hover:-translate-y-1">
+              <Link key={app.name} href={href} className="block h-full transition hover:-translate-y-1">
                 <AppCard {...app} />
               </Link>
             ) : (

@@ -16,7 +16,7 @@ export default function AppCard({
 }: AppCardProps) {
   const noAr = status === "No ar";
   return (
-    <article className="group flex min-h-60 flex-col justify-between rounded-3xl border border-black/10 bg-white/70 p-6 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+    <article className="group flex h-full min-h-60 flex-col justify-between rounded-3xl border border-black/10 bg-white/70 p-6 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
       <div>
         <div
           className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl text-2xl"
