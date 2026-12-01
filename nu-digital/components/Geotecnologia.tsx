@@ -104,7 +104,7 @@ export default function Geotecnologia({
       if (!ativo || !caixa.current || mapa.current) return;
       const m = L.map(caixa.current, { zoomControl: true, attributionControl: true }).setView(
         [pontos[0]?.lat ?? -22.82, pontos[0]?.lon ?? -47.06],
-        18
+        19
       );
       L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
         maxZoom: 20,
@@ -128,7 +128,7 @@ export default function Geotecnologia({
   useEffect(() => {
     if (!leaflet || !camada.current) return;
     camada.current.clearLayers();
-    pontos.forEach((p) => {
+    pontos.forEach((p, i) => {
       const lado = Math.sqrt(p.area);
       const dLat = lado / 2 / 111320;
       const dLon = lado / 2 / (111320 * Math.cos((p.lat * Math.PI) / 180));
@@ -149,7 +149,11 @@ export default function Geotecnologia({
           fillColor: p.cor,
           fillOpacity: 1,
         })
-        .bindTooltip(p.nome, { permanent: true, direction: "top", offset: [0, -8] })
+        .bindTooltip(p.nome, {
+          permanent: true,
+          direction: i % 2 === 0 ? "left" : "right",
+          offset: i % 2 === 0 ? [-10, 0] : [10, 0],
+        })
         .on("click", () => setSelecionado(p.id))
         .addTo(camada.current!);
     });
