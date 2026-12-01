@@ -59,6 +59,86 @@ export function paraUTM(lat: number, lon: number) {
   return { zona, hemisferio: lat < 0 ? "S" : "N", leste, norte };
 }
 
+/** Converte UTM (WGS84) em latitude/longitude. */
+export function deUTM(zona: number, sul: boolean, leste: number, norte: number) {
+  const a = 6378137;
+  const f = 1 / 298.257223563;
+  const k0 = 0.9996;
+  const e2 = f * (2 - f);
+  const ep2 = e2 / (1 - e2);
+  const e1 = (1 - Math.sqrt(1 - e2)) / (1 + Math.sqrt(1 - e2));
+  const x = leste - 500000;
+  const y = sul ? norte - 10000000 : norte;
+  const M = y / k0;
+  const mu = M / (a * (1 - e2 / 4 - (3 * e2 ** 2) / 64 - (5 * e2 ** 3) / 256));
+  const fi1 =
+    mu +
+    ((3 * e1) / 2 - (27 * e1 ** 3) / 32) * Math.sin(2 * mu) +
+    ((21 * e1 ** 2) / 16 - (55 * e1 ** 4) / 32) * Math.sin(4 * mu) +
+    ((151 * e1 ** 3) / 96) * Math.sin(6 * mu) +
+    ((1097 * e1 ** 4) / 512) * Math.sin(8 * mu);
+  const N1 = a / Math.sqrt(1 - e2 * Math.sin(fi1) ** 2);
+  const T1 = Math.tan(fi1) ** 2;
+  const C1 = ep2 * Math.cos(fi1) ** 2;
+  const R1 = (a * (1 - e2)) / (1 - e2 * Math.sin(fi1) ** 2) ** 1.5;
+  const D = x / (N1 * k0);
+  const lat =
+    fi1 -
+    ((N1 * Math.tan(fi1)) / R1) *
+      (D ** 2 / 2 -
+        ((5 + 3 * T1 + 10 * C1 - 4 * C1 ** 2 - 9 * ep2) * D ** 4) / 24 +
+        ((61 + 90 * T1 + 298 * C1 + 45 * T1 ** 2 - 252 * ep2 - 3 * C1 ** 2) * D ** 6) / 720);
+  const lon0 = (zona - 1) * 6 - 180 + 3;
+  const lon =
+    lon0 * (Math.PI / 180) +
+    (D - ((1 + 2 * T1 + C1) * D ** 3) / 6 + ((5 - 2 * C1 + 28 * T1 - 3 * C1 ** 2 + 8 * ep2 + 24 * T1 ** 2) * D ** 5) / 120) /
+      Math.cos(fi1);
+  return { lat: (lat * 180) / Math.PI, lon: (lon * 180) / Math.PI };
+}
+
+/** Lê coordenadas digitadas em graus decimais, GMS ou UTM. Devolve null se não entender. */
+export function lerCoordenadas(texto: string): { lat: number; lon: number; formato: string } | null {
+  const t = texto.trim().replace(/[′’]/g, "'").replace(/[″”]/g, '"');
+  if (!t) return null;
+  const ok = (lat: number, lon: number) => Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && !isNaN(lat) && !isNaN(lon);
+
+  // UTM: "23S 288457 7475046", "23K 288457 7475046" ou "288457 7475046" (assume 23S)
+  const utm = t.match(/^(?:(\d{1,2})\s*([C-HJ-NP-Xc-hj-np-x])?\s+)?(\d{5,7}(?:[.,]\d+)?)\s*[,;\s]\s*(\d{6,8}(?:[.,]\d+)?)\s*$/);
+  if (utm) {
+    const zona = utm[1] ? Number(utm[1]) : 23;
+    const letra = (utm[2] || "S").toUpperCase();
+    const sul = letra === "S" || letra < "N";
+    const r = deUTM(zona, sul, Number(utm[3].replace(",", ".")), Number(utm[4].replace(",", ".")));
+    if (ok(r.lat, r.lon)) return { ...r, formato: `UTM ${zona}${sul ? "S" : "N"}` };
+  }
+
+  // GMS: 22°49'08.2"S 47°03'40.1"O (aceita W/O/L/E e espaços)
+  const gms = [...t.matchAll(/(-?\d{1,3})\s*[°º d]\s*(\d{1,2})?\s*'?\s*(\d{1,2}(?:[.,]\d+)?)?\s*"?\s*([NSLEOWnsleow])?/g)].filter(
+    (m) => m[2] !== undefined
+  );
+  if (gms.length >= 2) {
+    const conv = (m: RegExpMatchArray) => {
+      const g = Math.abs(Number(m[1]));
+      const v = g + Number(m[2] || 0) / 60 + Number((m[3] || "0").replace(",", ".")) / 3600;
+      const h = (m[4] || "").toUpperCase();
+      const neg = m[1].startsWith("-") || h === "S" || h === "O" || h === "W";
+      return neg ? -v : v;
+    };
+    const lat = conv(gms[0]);
+    const lon = conv(gms[1]);
+    if (ok(lat, lon)) return { lat, lon, formato: "graus, minutos e segundos" };
+  }
+
+  // decimal: "-22.81895, -47.06115" ou "-22,81895 -47,06115"
+  const nums = t.match(/-?\d+(?:[.,]\d+)?/g);
+  if (nums && nums.length === 2) {
+    const lat = Number(nums[0].replace(",", "."));
+    const lon = Number(nums[1].replace(",", "."));
+    if (ok(lat, lon)) return { lat, lon, formato: "graus decimais" };
+  }
+  return null;
+}
+
 const br = (n: number, casas = 0) => n.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
 
 /* ---------- drone ---------- */
@@ -88,6 +168,8 @@ export default function Geotecnologia({
   const [selecionado, setSelecionado] = useState(pontos[0]?.id ?? "");
   const [altitude, setAltitude] = useState<number | null>(null);
   const [gps, setGps] = useState("");
+  const [digitado, setDigitado] = useState("");
+  const [avisoCoord, setAvisoCoord] = useState("");
   const [drone, setDrone] = useState<ChaveDrone>("mini");
   const [alturaVoo, setAlturaVoo] = useState(30);
   const [sobreposicao, setSobreposicao] = useState(75);
@@ -209,6 +291,21 @@ export default function Geotecnologia({
       () => setGps("Não foi possível ler o GPS. Confira se o navegador tem permissão de localização."),
       { enableHighAccuracy: true, timeout: 15000 }
     );
+  }
+
+  function aplicarCoordenadas() {
+    const r = lerCoordenadas(digitado);
+    if (!r) {
+      setAvisoCoord("Não entendi. Use um dos exemplos abaixo do campo.");
+      return;
+    }
+    mapa.current?.setView([r.lat, r.lon], 19);
+    if (editavel && ponto) {
+      onMover(ponto.id, r.lat, r.lon);
+      setAvisoCoord(`Lido como ${r.formato}. ${ponto.nome} foi movido para lá.`);
+    } else {
+      setAvisoCoord(`Lido como ${r.formato}. O mapa foi até o ponto; cadastre um canteiro para gravar a posição.`);
+    }
   }
 
   const utm = ponto ? paraUTM(ponto.lat, ponto.lon) : null;
@@ -342,6 +439,45 @@ export default function Geotecnologia({
             >
               <Satellite className="size-4" aria-hidden /> Ver NDVI do Sentinel-2 neste ponto ↗
             </a>
+            <form
+              className="mt-5 border-t border-linha pt-4"
+              onSubmit={(e) => {
+                e.preventDefault();
+                aplicarCoordenadas();
+              }}
+            >
+              <label htmlFor="coord" className="text-sm font-semibold">
+                Digitar coordenadas
+              </label>
+              <div className="mt-2 flex gap-2">
+                <input
+                  id="coord"
+                  value={digitado}
+                  onChange={(e) => {
+                    setDigitado(e.target.value);
+                    setAvisoCoord("");
+                  }}
+                  placeholder="-22.81895, -47.06115"
+                  className="min-h-11 w-full rounded-xl border border-linha bg-fundo px-3 font-mono text-sm text-texto outline-none focus:border-azul"
+                />
+                <button
+                  type="submit"
+                  className="min-h-11 shrink-0 rounded-xl bg-azul px-4 text-sm font-semibold text-white transition hover:bg-azul-claro"
+                >
+                  {editavel ? "Mover" : "Ir"}
+                </button>
+              </div>
+              {avisoCoord && (
+                <p className="mt-2 text-sm text-suave" role="status">
+                  {avisoCoord}
+                </p>
+              )}
+              <p className="mt-2 text-xs leading-relaxed text-apagado">
+                Aceita graus decimais (<span className="font-mono">-22.81895, -47.06115</span>), graus, minutos e
+                segundos (<span className="font-mono">22°49&apos;08&quot;S 47°03&apos;40&quot;O</span>) ou UTM (
+                <span className="font-mono">23S 288457 7475046</span>).
+              </p>
+            </form>
             <p className="mt-2 text-xs text-apagado">
               Altitude do modelo digital de elevação Copernicus (resolução de 90 m), via Open-Meteo.
             </p>

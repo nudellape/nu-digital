@@ -79,8 +79,8 @@ const CHAVE = "nu-agro-v1";
 const CHAVE_CAMPUS = "nu-campus-v2";
 const LAT = -22.82; // Unicamp, Campinas
 const LON = -47.06;
-const CAMPO_LAT = -22.81895; // campo experimental da FEAGRI (aproximado)
-const CAMPO_LON = -47.06115;
+const CAMPO_LAT = -22.8192; // área de cultivo da FEAGRI (aproximado)
+const CAMPO_LON = -47.0619;
 const EFICIENCIA = 0.9; // eficiência do gotejamento
 
 const COR: Record<Cultura, string> = { Milho: "#fbbf24", Soja: "#34d399" };
