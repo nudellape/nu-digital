@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import Geotecnologia from "../../components/Geotecnologia";
 import type { ReactNode } from "react";
 import {
   Calculator,
@@ -36,6 +37,8 @@ type Canteiro = {
   doseN: number;
   ajusteDias: number;
   feitas: string[];
+  lat?: number;
+  lon?: number;
 };
 
 type Estadio = { codigo: string; nome: string; inicio: number };
@@ -76,6 +79,8 @@ const CHAVE = "nu-agro-v1";
 const CHAVE_CAMPUS = "nu-campus-v2";
 const LAT = -22.82; // Unicamp, Campinas
 const LON = -47.06;
+const CAMPO_LAT = -22.81895; // campo experimental da FEAGRI (aproximado)
+const CAMPO_LON = -47.06115;
 const EFICIENCIA = 0.9; // eficiência do gotejamento
 
 const COR: Record<Cultura, string> = { Milho: "#fbbf24", Soja: "#34d399" };
@@ -272,8 +277,8 @@ function lerProvas(): Prova[] {
 
 function canteirosExemplo(hoje: string): Canteiro[] {
   return [
-    { id: "demo-milho", nome: "Canteiro A", cultura: "Milho", semeadura: somarDias(hoje, -24), area: 2, doseN: 120, ajusteDias: 0, feitas: [] },
-    { id: "demo-soja", nome: "Canteiro B", cultura: "Soja", semeadura: somarDias(hoje, -50), area: 2, doseN: 0, ajusteDias: 0, feitas: [] },
+    { id: "demo-milho", nome: "Canteiro A", cultura: "Milho", semeadura: somarDias(hoje, -24), area: 2, doseN: 120, ajusteDias: 0, feitas: [], lat: CAMPO_LAT, lon: CAMPO_LON },
+    { id: "demo-soja", nome: "Canteiro B", cultura: "Soja", semeadura: somarDias(hoje, -50), area: 2, doseN: 0, ajusteDias: 0, feitas: [], lat: CAMPO_LAT - 0.00004, lon: CAMPO_LON + 0.00005 },
   ];
 }
 
@@ -523,6 +528,8 @@ export default function NuAgro() {
         doseN: cultura === "Milho" ? dose : 0,
         ajusteDias: 0,
         feitas: [],
+        lat: CAMPO_LAT + (atual.length % 4) * 0.00004,
+        lon: CAMPO_LON + Math.floor(atual.length / 4) * 0.00005,
       },
     ]);
     setNome("");
@@ -725,6 +732,26 @@ export default function NuAgro() {
               );
             })}
           </div>
+        </Secao>
+
+        {/* GEOTECNOLOGIA */}
+        <Secao
+          id="mapa"
+          titulo="Mapa e geotecnologia"
+          subtitulo="Onde cada canteiro está, em coordenadas geográficas e UTM, com altitude, NDVI e planejamento de voo de drone."
+        >
+          <Geotecnologia
+            pontos={lista.map((c) => ({
+              id: c.id,
+              nome: c.nome,
+              cor: COR[c.cultura],
+              lat: c.lat ?? CAMPO_LAT,
+              lon: c.lon ?? CAMPO_LON,
+              area: c.area,
+            }))}
+            editavel={!emExemplo}
+            onMover={(id, lat, lon) => atualizar(id, { lat, lon })}
+          />
         </Secao>
 
         {/* CANTEIROS */}
