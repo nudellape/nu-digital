@@ -9,7 +9,23 @@ const contatos = {
 };
 // ========================================
 
-const apps = [
+const apps: {
+  name: string;
+  description: string;
+  icon: string;
+  color: string;
+  href?: string;
+  url?: string;
+  status?: string;
+}[] = [
+  {
+    name: "Caderno",
+    description: "Prazos, matérias e calculadora de nota da faculdade, a partir dos planos de aula.",
+    icon: "◐",
+    color: "#D6EEF2",
+    url: "https://nudellape.github.io/caderno-unicamp-organizacao/",
+    status: "No ar",
+  },
   {  
     name: "Nu Campus",
     description: "Organize disciplinas, provas e notas.",
@@ -38,9 +54,23 @@ const apps = [
   },
 ];
 
-const ferramentas = ["Python", "Excel VBA", "AutoCAD", "Next.js", "Inglês C1"];
+const ferramentas = ["Python", "Excel VBA", "AutoCAD", "Next.js", "JavaScript", "Inglês C1"];
 
-const destaques = [
+const destaques: {
+  tag: string;
+  titulo: string;
+  texto: string;
+  cor: string;
+  link?: string;
+}[] = [
+  {
+    tag: "HTML · CSS · JavaScript",
+    titulo: "Caderno da faculdade",
+    texto:
+      "Painel que reúne os planos de aula das 9 matérias do semestre e mostra o que vence na semana, com calendário, calculadora de nota e exportação para o Google Agenda.",
+    cor: "#D6EEF2",
+    link: "https://nudellape.github.io/caderno-unicamp-organizacao/",
+  },
   {
     tag: "Excel VBA · Neo Biotecnologia",
     titulo: "Automação financeira",
@@ -134,8 +164,18 @@ export default function Home() {
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                    {apps.map(({ href, ...app }) =>
-            href ? (
+          {apps.map(({ href, url, ...app }) =>
+            url ? (
+              <a
+                key={app.name}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block transition hover:-translate-y-1"
+              >
+                <AppCard {...app} />
+              </a>
+            ) : href ? (
               <Link key={app.name} href={href} className="block transition hover:-translate-y-1">
                 <AppCard {...app} />
               </Link>
@@ -221,6 +261,16 @@ export default function Home() {
                 <p className="mt-2 leading-relaxed text-zinc-700">
                   {d.texto}
                 </p>
+                {d.link && (
+                  <a
+                    href={d.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex text-sm font-semibold text-[#82132D] underline-offset-4 hover:underline"
+                  >
+                    Ver projeto →
+                  </a>
+                )}
               </div>
             ))}
           </div>

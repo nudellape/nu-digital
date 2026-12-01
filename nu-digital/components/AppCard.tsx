@@ -4,6 +4,7 @@ type AppCardProps = {
   description: string;
   icon: string;
   color: string;
+  status?: string;
 };
 
 export default function AppCard({
@@ -11,7 +12,9 @@ export default function AppCard({
   description,
   icon,
   color,
+  status = "Em desenvolvimento",
 }: AppCardProps) {
+  const noAr = status === "No ar";
   return (
     <article className="group flex min-h-60 flex-col justify-between rounded-3xl border border-black/10 bg-white/70 p-6 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
       <div>
@@ -31,8 +34,15 @@ export default function AppCard({
         </p>
       </div>
 
-      <span className="mt-6 text-xs font-semibold uppercase tracking-widest text-[#82132D]">
-        Em desenvolvimento
+      <span
+        className={
+          noAr
+            ? "mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-[#82132D] px-3 py-1 text-xs font-semibold uppercase tracking-widest text-white"
+            : "mt-6 text-xs font-semibold uppercase tracking-widest text-[#82132D]"
+        }
+      >
+        {noAr && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
+        {status}
       </span>
     </article>
   );
