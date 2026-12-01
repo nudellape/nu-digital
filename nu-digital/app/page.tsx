@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import cadernoImg from "../public/projetos/caderno.jpg";
 import radarImg from "../public/projetos/radar.jpg";
-import campusImg from "../public/projetos/campus.jpg";
+import agroImg from "../public/projetos/agro.jpg";
 
 // ======= EDITE AQUI SEUS CONTATOS =======
 const contatos = {
@@ -39,14 +39,14 @@ const projetos = [
     cor: "#b08cf0",
   },
   {
-    nome: "Nu Campus",
+    nome: "Nu Agro",
     resumo:
-      "Importa os pesos e as notas de uma planilha e calcula quanto falta para passar em cada disciplina, com as próximas provas e entregas.",
-    tags: ["Next.js", "TypeScript", "Planilhas"],
-    imagem: campusImg,
-    abrir: "/campus",
+      "Agenda de canteiros de milho e soja com o clima real de Campinas: estádios da cultura, prazos de adubação e capina, e uma calculadora de estande.",
+    tags: ["Next.js", "TypeScript", "Agronomia"],
+    imagem: agroImg,
+    abrir: "/agro",
     externo: false,
-    cor: VINHO,
+    cor: "#3b82f6",
   },
 ];
 
