@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import cadernoImg from "../public/projetos/caderno.jpg";
-import agroImg from "../public/projetos/agro.jpg";
+import radarImg from "../public/projetos/radar.jpg";
 import campusImg from "../public/projetos/campus.jpg";
 
 // ======= EDITE AQUI SEUS CONTATOS =======
@@ -27,14 +27,15 @@ const projetos = [
     cor: "#2a9fb4",
   },
   {
-    nome: "Nu Agro",
+    nome: "Radar de vagas",
     resumo:
-      "Agenda de canteiros de milho e soja com o clima real de Campinas: estádios da cultura, prazos de adubação e capina, e uma calculadora de estande.",
-    tags: ["Next.js", "TypeScript", "Agronomia"],
-    imagem: agroImg,
-    abrir: "/agro",
-    externo: false,
-    cor: "#3b82f6",
+      "Robô em Python que roda todo dia no GitHub Actions, junta vagas de estágio e emprego de Campinas e região e dá uma nota de compatibilidade. Lê os e-mails de processos seletivos e coloca os prazos na agenda.",
+    tags: ["Python", "GitHub Actions", "React", "Supabase", "Apps Script"],
+    imagem: radarImg,
+    abrir: "https://radar-de-vagas-score.lovable.app",
+    codigo: "https://github.com/nudellape/bot-vagas",
+    externo: true,
+    cor: "#b08cf0",
   },
   {
     nome: "Nu Campus",
@@ -130,7 +131,7 @@ export default function Home() {
           </h1>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-zinc-600">
             Uso programação para resolver problemas concretos, do escritório ao campo: automação
-            financeira, dados de lavoura e ferramentas para o dia a dia da faculdade.
+            financeira, automação da busca de vagas e ferramentas para o dia a dia da faculdade.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
