@@ -7,6 +7,7 @@ import campusImg from "../public/projetos/campus.jpg";
 // ======= EDITE AQUI SEUS CONTATOS =======
 const contatos = {
   email: "nudellapexavier@gmail.com",
+  emailUnicamp: "n205051@dac.unicamp.br",
   linkedin: "https://www.linkedin.com/in/nudellape",
   github: "https://github.com/nudellape",
 };
@@ -325,6 +326,13 @@ export default function Home() {
               style={{ color: VINHO }}
             >
               {contatos.email}
+            </a>
+            <a
+              href={`mailto:${contatos.emailUnicamp}`}
+              className="rounded-full bg-white px-6 py-3 text-sm font-semibold transition hover:bg-white/90"
+              style={{ color: VINHO }}
+            >
+              {contatos.emailUnicamp}
             </a>
             <a
               href={contatos.linkedin}
