@@ -189,11 +189,41 @@ export default function Geotecnologia({
         [pontos[0]?.lat ?? -22.82, pontos[0]?.lon ?? -47.06],
         19
       );
-      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+      const URL_SATELITE = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
+      // camada de base: o zoom 17 existe no Brasil inteiro e é ampliado nos zooms maiores
+      L.tileLayer(URL_SATELITE, {
         maxZoom: 20,
-        maxNativeZoom: 19,
+        maxNativeZoom: 17,
         attribution: "Imagens: Esri, Maxar, Earthstar Geographics",
       }).addTo(m);
+      // camada detalhada por cima: onde não há foto, a Esri manda um quadro cinza, que fica escondido
+      const detalhe = L.tileLayer(URL_SATELITE, { minZoom: 18, maxZoom: 20, maxNativeZoom: 19, crossOrigin: "anonymous" });
+      detalhe.on("tileload", (e) => {
+        const img = e.tile as HTMLImageElement;
+        try {
+          const cv = document.createElement("canvas");
+          cv.width = 8;
+          cv.height = 8;
+          const ctx = cv.getContext("2d");
+          if (!ctx) return;
+          ctx.drawImage(img, 0, 0, 8, 8);
+          const px = ctx.getImageData(0, 0, 8, 8).data;
+          let cinza = 0;
+          for (let i = 0; i < px.length; i += 4) {
+            const r = px[i];
+            const g = px[i + 1];
+            const b = px[i + 2];
+            if (Math.abs(r - g) < 4 && Math.abs(g - b) < 4 && r > 185 && r < 225) cinza++;
+          }
+          if (cinza > 40) img.style.visibility = "hidden";
+        } catch {
+          img.style.visibility = "hidden";
+        }
+      });
+      detalhe.on("tileerror", (e) => {
+        (e.tile as HTMLImageElement).style.visibility = "hidden";
+      });
+      detalhe.addTo(m);
       L.control.scale({ imperial: false }).addTo(m);
       camada.current = L.layerGroup().addTo(m);
       mapa.current = m;
