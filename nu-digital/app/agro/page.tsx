@@ -749,8 +749,12 @@ export default function NuAgro() {
               lon: c.lon ?? CAMPO_LON,
               area: c.area,
             }))}
-            editavel={!emExemplo}
-            onMover={(id, lat, lon) => atualizar(id, { lat, lon })}
+            exemplo={emExemplo}
+            onMover={(id, lat, lon) =>
+              emExemplo
+                ? setExemplo((atual) => atual.map((x) => (x.id === id ? { ...x, lat, lon } : x)))
+                : atualizar(id, { lat, lon })
+            }
           />
         </Secao>
 

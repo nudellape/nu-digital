@@ -154,13 +154,14 @@ type ChaveDrone = keyof typeof DRONES;
 
 export default function Geotecnologia({
   pontos,
-  editavel,
+  exemplo,
   onMover,
 }: {
   pontos: PontoCanteiro[];
-  editavel: boolean;
+  exemplo: boolean;
   onMover: (id: string, lat: number, lon: number) => void;
 }) {
+  const editavel = true;
   const caixa = useRef<HTMLDivElement>(null);
   const mapa = useRef<MapaLeaflet | null>(null);
   const camada = useRef<LayerGroup | null>(null);
@@ -303,8 +304,6 @@ export default function Geotecnologia({
     if (editavel && ponto) {
       onMover(ponto.id, r.lat, r.lon);
       setAvisoCoord(`Lido como ${r.formato}. ${ponto.nome} foi movido para lá.`);
-    } else {
-      setAvisoCoord(`Lido como ${r.formato}. O mapa foi até o ponto; cadastre um canteiro para gravar a posição.`);
     }
   }
 
@@ -330,7 +329,7 @@ export default function Geotecnologia({
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-sm text-suave">
             <Satellite className="size-4 text-azul-claro" aria-hidden />
-            Imagem de satélite · {editavel ? "clique no mapa para posicionar o canteiro" : "exemplo no campo da FEAGRI"}
+            Imagem de satélite · clique no mapa para posicionar o canteiro escolhido
           </div>
           <div className="flex flex-wrap gap-2">
             <button
@@ -358,6 +357,12 @@ export default function Geotecnologia({
           aria-label="Mapa de satélite com os canteiros"
         />
         {gps && <p className="mt-3 text-sm text-suave">{gps}</p>}
+        {exemplo && (
+          <p className="mt-3 text-sm text-suave">
+            Estes são canteiros de exemplo: dá para mover à vontade, mas a posição só fica salva depois que você cadastrar
+            os seus.
+          </p>
+        )}
         <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Escolher canteiro">
           {pontos.map((p) => (
             <button
@@ -447,7 +452,7 @@ export default function Geotecnologia({
               }}
             >
               <label htmlFor="coord" className="text-sm font-semibold">
-                Digitar coordenadas
+                Mudar as coordenadas de {ponto.nome}
               </label>
               <div className="mt-2 flex gap-2">
                 <input
@@ -464,7 +469,7 @@ export default function Geotecnologia({
                   type="submit"
                   className="min-h-11 shrink-0 rounded-xl bg-azul px-4 text-sm font-semibold text-white transition hover:bg-azul-claro"
                 >
-                  {editavel ? "Mover" : "Ir"}
+                  Mover
                 </button>
               </div>
               {avisoCoord && (
